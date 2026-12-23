@@ -12,9 +12,13 @@ Built for the UC Davis Advanced Modeling Aeronautics Team (AMAT).
 
 *The enclosure from above. The purple board in the power lead is the current sensor.*
 
+![CAD of the stand, assembled and with the lid removed](images/stand_cad.png)
+
+*The CAD assembly, shown complete and with the lid off.*
+
 ## How it works
 
-The motor's thrust pushes on a bar load cell. A Raspberry Pi Pico 2 W reads every sensor, drives the ESC, and streams 10 readings per second over USB to a MATLAB app.
+The motor bolts to a small wheeled carriage that rolls on a shelf at the top of the enclosure, so its thrust can reach a bar load cell with little friction. A Raspberry Pi Pico 2 W reads every sensor, drives the ESC, and streams 10 readings per second over USB to a MATLAB app.
 
 ```mermaid
 flowchart LR
@@ -41,7 +45,7 @@ The throttle has two modes, switched with one button:
 | `firmware/thrust_stand_pico/` | Pico sketch: sensors, throttle control, safety cutoffs |
 | `matlab/` | `thrust_stand_app.m`: live graphs, calibration buttons, results table, CSV export |
 | `battery/` | Standalone battery voltage monitor (Arduino Uno sketch and MATLAB live plot) |
-| `cad/` | Early concept for an open-frame stand (OpenSCAD and STLs). **Not the enclosed stand in the photos** |
+| `cad/` | `motor_test_bed_assembly.stl`, the printed parts in `parts/`, and an unused open-frame design in `early-concept/` |
 | `data/` | Bench calibration measurements |
 | `docs/` | [Wiring](docs/wiring.md) and [calibration](docs/calibration.md) |
 
@@ -88,11 +92,10 @@ The voltage divider read 12.13 V on a 12.0 V supply, about 1% high, and is trimm
 
 ## Status
 
-- [x] Stand built and fitted with a motor
+- [x] Stand built and fitted with a motor (CAD included)
 - [x] Thrust, current, voltage and RPM in one app
 - [x] Current and voltage sensors calibrated on a bench supply
 - [ ] Fix the battery + connection to the divider (reads about 0.13 V with the battery attached, though it reads correctly on a bench supply)
-- [ ] Add the CAD files for the enclosed stand
 - [ ] Publish motor and propeller comparison data
 
 A static stand measures thrust at zero airspeed. Thrust falls as an aircraft speeds up, so treat these numbers as the maximum rather than cruise thrust.
