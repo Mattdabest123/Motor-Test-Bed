@@ -4,13 +4,17 @@ A static test stand for RC aircraft motors. It measures **thrust, current, batte
 
 Built for the UC Davis Advanced Modeling Aeronautics Team (AMAT).
 
-![CAD model of the stand](images/stand_preview.png)
+![The motor test bed clamped to a table, with a Hobbywing Skywalker motor and propeller mounted](images/stand_side.jpg)
 
-*CAD preview. Blue and orange parts are 3D printed. The load cell, motor and propeller disc are shown for reference.*
+*The stand clamped to a table, with the Skywalker 2320 motor and propeller fitted.*
+
+![The stand from above, showing the enclosure, current sensor and power wiring](images/stand_top.jpg)
+
+*The enclosure from above. The purple board in the power lead is the current sensor.*
 
 ## How it works
 
-The motor pushes on an upright bar load cell. A Raspberry Pi Pico 2 W reads every sensor, drives the ESC, and streams 10 readings per second over USB to a MATLAB app.
+The motor's thrust pushes on a bar load cell. A Raspberry Pi Pico 2 W reads every sensor, drives the ESC, and streams 10 readings per second over USB to a MATLAB app.
 
 ```mermaid
 flowchart LR
@@ -37,7 +41,7 @@ The throttle has two modes, switched with one button:
 | `firmware/thrust_stand_pico/` | Pico sketch: sensors, throttle control, safety cutoffs |
 | `matlab/` | `thrust_stand_app.m`: live graphs, calibration buttons, results table, CSV export |
 | `battery/` | Standalone battery voltage monitor (Arduino Uno sketch and MATLAB live plot) |
-| `cad/` | Parametric OpenSCAD model and printable STLs, sized for props up to 12" |
+| `cad/` | Early concept for an open-frame stand (OpenSCAD and STLs). **Not the enclosed stand in the photos** |
 | `data/` | Bench calibration measurements |
 | `docs/` | [Wiring](docs/wiring.md) and [calibration](docs/calibration.md) |
 
@@ -84,10 +88,11 @@ The voltage divider read 12.13 V on a 12.0 V supply, about 1% high, and is trimm
 
 ## Status
 
-- [x] Stand designed for 12" props
+- [x] Stand built and fitted with a motor
 - [x] Thrust, current, voltage and RPM in one app
 - [x] Current and voltage sensors calibrated on a bench supply
 - [ ] Fix the battery + connection to the divider (reads about 0.13 V with the battery attached, though it reads correctly on a bench supply)
+- [ ] Add the CAD files for the enclosed stand
 - [ ] Publish motor and propeller comparison data
 
 A static stand measures thrust at zero airspeed. Thrust falls as an aircraft speeds up, so treat these numbers as the maximum rather than cruise thrust.
