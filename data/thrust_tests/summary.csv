@@ -1,0 +1,4 @@
+test,hold_s,mean_current_A,mean_thrust_g,mean_thrust_N,peak_thrust_g,thrust_per_amp_g,thrust_change_pct
+20 A,16.0,22.5,1150,11.3,1176,51.2,0.7
+30 A,14.5,29.6,1463,14.3,1652,49.4,-3.0
+40 A,16.5,39.0,1801,17.7,1890,46.2,-4.8

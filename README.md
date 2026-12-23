@@ -46,7 +46,8 @@ The throttle has two modes, switched with one button:
 | `matlab/` | `thrust_stand_app.m`: live graphs, calibration buttons, results table, CSV export |
 | `battery/` | Standalone battery voltage monitor (Arduino Uno sketch and MATLAB live plot) |
 | `cad/` | `motor_test_bed_assembly.stl`, the printed parts in `parts/`, and an unused open-frame design in `early-concept/` |
-| `data/` | Bench calibration measurements |
+| `data/` | Thrust test data and bench calibration measurements |
+| `analysis/` | Python script that summarises and plots the thrust tests |
 | `docs/` | [Wiring](docs/wiring.md) and [calibration](docs/calibration.md) |
 
 ## Hardware
@@ -70,6 +71,26 @@ The throttle has two modes, switched with one button:
 4. In MATLAB, open the `matlab` folder and run `thrust_stand_app` (or `thrust_stand_app("COM5")` on Windows).
 5. With the motor stopped, click **Zero current** and **Tare load cell**. The first time, also [calibrate the load cell](docs/calibration.md#load-cell).
 6. Plug in the battery and check that the voltage reads correctly before running the motor.
+
+## Results
+
+Three runs, each held at a steady current:
+
+| Test | Hold time | Average current | Average thrust | Thrust per amp | Thrust change during hold |
+|---|---|---|---|---|---|
+| 20 A | 16.0 s | 22.5 A | 1150 g (11.3 N) | 51.2 g/A | +0.7% |
+| 30 A | 14.5 s | 29.6 A | 1463 g (14.3 N) | 49.4 g/A | −3.0% |
+| 40 A | 16.5 s | 39.0 A | 1801 g (17.7 N) | 46.2 g/A | −4.8% |
+
+![Thrust and current over time for the three tests](images/thrust_tests.png)
+
+- **More current gives more thrust, with diminishing returns.** Going from 22.5 A to 39.0 A is 73% more current for 57% more thrust.
+- **Thrust fades during the higher-current runs**, by 4.8% over the 40 A hold. Current falls too, which would fit the battery voltage sagging, but voltage was not recorded in these tests.
+- The highest reading was **1890 g**, at the start of the 40 A hold.
+
+**Limits of this data:** without voltage, power and grams per watt can't be calculated. The current sensor was only checked up to 5 A, so these currents rely on it staying linear. Near the end of the 40 A run, the thrust reading froze at 1415 g for about half a second. That is outside the averaged section.
+
+The raw data is in `data/thrust_tests/`. `python analysis/plot_thrust_tests.py` recreates the table and graph.
 
 ## Calibrating the current sensor
 
@@ -96,6 +117,8 @@ The voltage divider read 12.13 V on a 12.0 V supply, about 1% high, and is trimm
 - [x] Thrust, current, voltage and RPM in one app
 - [x] Current and voltage sensors calibrated on a bench supply
 - [ ] Fix the battery + connection to the divider (reads about 0.13 V with the battery attached, though it reads correctly on a bench supply)
-- [ ] Publish motor and propeller comparison data
+- [x] Thrust tests at 20, 30 and 40 A
+- [ ] Repeat the tests with voltage recorded, to get grams per watt
+- [ ] Compare different motors and propellers
 
 A static stand measures thrust at zero airspeed. Thrust falls as an aircraft speeds up, so treat these numbers as the maximum rather than cruise thrust.
